@@ -1,7 +1,3 @@
-function onUse(player, item, fromPosition, target, toPosition, isHotkey)
-	return onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
-end
-
 local lavaPositions = { --Poi
 	Position(32808, 32336, 11),
 	Position(32809, 32336, 11),
@@ -54,6 +50,11 @@ local lavaPositions = { --Poi
 }
 
 function onUse(cid, item, fromPosition, target, toPosition, isHotkey)
+	local player = Player(cid)
+	if not player then
+		return false
+	end
+
 	if target.actionid == 101 then
 		if target.itemid == 354 or target.itemid == 355 then
 			target:transform(392)
@@ -65,10 +66,11 @@ function onUse(cid, item, fromPosition, target, toPosition, isHotkey)
 		for i = 1, #lavaPositions do
 			Game.createItem(5815, 1, lavaPositions[i])
 		end
-		
+
 		target:transform(2256)
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 		return true
 	end
-	return false
+
+	return onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 end
